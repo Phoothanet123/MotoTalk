@@ -1,6 +1,6 @@
-# MotoTalk – MECH-X (OpenRouter Free)
+# MotoTalk – MECH-X (Cloudflare Workers AI)
 
-เว็บไซต์แชท AI สำหรับให้คำแนะนำเรื่องรถจักรยานยนต์ ใช้ OpenRouter API โดยส่งรายการโมเดลสำรองผ่าน `models` ให้ OpenRouter จัดการ failover และเก็บ API Key ไว้บน Backend เท่านั้น
+เว็บแชต AI สำหรับให้คำแนะนำเรื่องรถจักรยานยนต์ ใช้ Cloudflare Workers AI ผ่าน REST API โดยเก็บ Account ID และ API Token ไว้ใน Backend เท่านั้น
 
 ## โครงสร้าง
 
@@ -15,29 +15,27 @@ MotoTalk/
 └── backend/server.js
 ```
 
-## ตั้งค่า OpenRouter โดยไม่เติมเงิน/ไม่ผูกบัตร
+## ตั้งค่า Cloudflare
 
-1. สมัครหรือเข้าสู่ระบบที่ https://openrouter.ai/
-2. สร้าง API Key ที่ https://openrouter.ai/settings/keys
-3. ใน Render เปิด Web Service ของ MotoTalk → **Environment**
-4. เพิ่มตัวแปร:
-   - `OPENROUTER_API_KEY` = API Key ของคุณ
-   - `OPENROUTER_MODEL` = `google/gemma-4-31b-it:free` (ต้องลงท้ายด้วย `:free`)
-   - `APP_URL` = URL เว็บไซต์ Render ของคุณ (ไม่บังคับ แต่แนะนำ)
-5. ลบตัวแปรเก่าที่ไม่ใช้ เช่น `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL`
-6. กด **Save Changes** และรอ Deploy จนเป็น Live
-7. เปิด `https://ชื่อเว็บของคุณ/api/health` ควรเห็น `ok: true` และ `provider: OpenRouter`
+1. สมัคร/เข้าสู่ระบบที่ https://dash.cloudflare.com/
+2. เปิด Workers AI และตรวจสอบว่าใช้ Workers Free plan อยู่
+3. คัดลอก Account ID จากหน้า Cloudflare Dashboard
+4. สร้าง API Token ที่ https://dash.cloudflare.com/profile/api-tokens โดยใช้สิทธิ์ Account → Workers AI → Read (สำหรับเรียกใช้งาน inference ต้องให้สิทธิ์ Workers AI:Run หากหน้าสร้าง Token แสดงสิทธิ์นี้) และจำกัด Account ให้ตรงกับบัญชีของคุณ
+5. ใน Render เปิด Web Service ของ MotoTalk → Environment แล้วเพิ่มตัวแปร:
+   - `CLOUDFLARE_ACCOUNT_ID` = Account ID
+   - `CLOUDFLARE_API_TOKEN` = API Token
+   - `CLOUDFLARE_AI_MODEL` = `@cf/zai-org/glm-4.7-flash`
+6. ลบตัวแปรเก่าที่ไม่ใช้ เช่น `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `GEMINI_API_KEY`, `GROQ_API_KEY`
+7. กด Save Changes และรอ Deploy จนเป็น Live
+8. เปิด `https://ชื่อเว็บของคุณ/api/health` ควรเห็น `provider: Cloudflare Workers AI` และ `configured: true`
 
-## ข้อจำกัดแผนฟรี
+## ค่าใช้จ่ายและข้อจำกัด
 
-- Backend ส่งโมเดลฟรีหลายตัวให้ OpenRouter ลองตามลำดับเมื่อโมเดลหรือผู้ให้บริการก่อนหน้าไม่พร้อม
-- รายการ fallback ถูกจำกัดให้ใช้เฉพาะโมเดลที่ลงท้ายด้วย `:free` เท่านั้น
-- หน้า Pricing ของ OpenRouter ระบุโควตาแผน Free ที่ 50 requests/day (เงื่อนไขอาจเปลี่ยนได้)
-- โมเดลฟรีอาจไม่พร้อมใช้งานชั่วคราวหรือมี rate limit; เมื่อเกินโควตาอาจได้รับ HTTP 429
-- ไม่ต้องเติมเครดิตเพื่อเรียกใช้โมเดลที่เป็น Free แต่ห้ามเปลี่ยนไปใช้โมเดลแบบเสียเงินหากต้องการคงค่าใช้จ่ายเป็นศูนย์
+Cloudflare ระบุโควตา Workers AI ฟรี 10,000 Neurons ต่อวันบน Workers Free plan โดยโควตารีเซ็ตทุกวันเวลา 00:00 UTC หากใช้เกินโควตา คำขอจะไม่ทำงานต่อบน Free plan ต้องไม่เปลี่ยนไปใช้ Paid plan หากต้องการคงการใช้งานแบบไม่เสียเงิน บางโมเดลต้องใช้แผนเสียเงิน ดังนั้นไฟล์นี้ตั้งค่าโมเดล `@cf/zai-org/glm-4.7-flash` ซึ่งเอกสารระบุว่าเข้าถึงได้บน Free plan ตามรายการโมเดลฟรีปัจจุบัน ทั้งนี้ราคา/สิทธิ์โมเดลอาจเปลี่ยนได้
 
-ตรวจสอบโมเดลฟรี: https://openrouter.ai/models?q=free
-ตรวจสอบราคา/ข้อจำกัด: https://openrouter.ai/pricing และ https://openrouter.ai/docs/api-reference/limits
+ตรวจสอบราคา: https://developers.cloudflare.com/workers-ai/platform/pricing/
+ตรวจสอบโมเดล: https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/
+ตรวจสอบ Limits: https://developers.cloudflare.com/workers-ai/platform/limits/
 
 ## รันในเครื่อง
 
@@ -45,17 +43,13 @@ MotoTalk/
 
 ```bash
 npm install
-# ตั้งค่า OPENROUTER_API_KEY และ OPENROUTER_MODEL ใน environment
+# ตั้ง CLOUDFLARE_ACCOUNT_ID และ CLOUDFLARE_API_TOKEN ใน environment
 npm start
 ```
 
 ## ความปลอดภัย
 
-- ห้ามใส่ API Key ใน `index.html`, `js/script.js` หรือ GitHub
-- ตั้งค่า API Key ใน Render Environment เท่านั้น
-- ห้ามส่งภาพหน้าจอที่เห็น API Key
-- หาก Key รั่ว ให้เพิกถอนและสร้าง Key ใหม่ทันที
-
-
-## ระบบสำรองโมเดล
-Backend ใช้ OpenRouter model fallback ภายในคำขอเดียว โดยส่งรายการโมเดลฟรีเท่านั้น ได้แก่ `google/gemma-4-31b-it:free`, `meta/muse-ember-1.1:free`, `nvidia/nemotron-3.5-lightning:free` และ `google/gemma-4-26b-a4b-it:free` ทั้งนี้การมีชื่อโมเดลในรายการไม่ได้รับประกันว่า provider จะพร้อมให้บริการตลอดเวลา
+- ห้ามใส่ API Token ใน `index.html`, `js/script.js` หรือ GitHub
+- ตั้งค่า Account ID และ API Token ใน Render Environment เท่านั้น
+- ห้ามส่งภาพหน้าจอที่เห็น Token
+- หาก Token รั่ว ให้เพิกถอนและสร้าง Token ใหม่ทันที
