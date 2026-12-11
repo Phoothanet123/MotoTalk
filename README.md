@@ -1,54 +1,27 @@
-# MotoTalk – MECH-X AI
+# MotoTalk – MECH-X (Google Gemini)
 
-เว็บไซต์แชท AI สำหรับคนรักรถจักรยานยนต์ พัฒนาด้วย Node.js, Express และ OpenAI API
+โครงสร้างแยกไฟล์ตามต้องการ โดยวาง `index.html` ไว้หน้าโฟลเดอร์หลัก และแยก CSS, JavaScript, Backend ออกเป็นโฟลเดอร์
 
-## โครงสร้างไฟล์
+## โครงสร้าง
+- `index.html` – หน้าเว็บหลัก (อยู่หน้าโฟลเดอร์)
+- `css/style.css` – รูปแบบและธีม
+- `js/script.js` – ระบบแชทฝั่งหน้าเว็บ
+- `backend/server.js` – Backend เชื่อม Google Gemini API
+- `package.json` – คำสั่งเริ่มระบบและ Dependencies
+- `render.yaml` – ค่าตั้งต้นสำหรับ Render
 
-- `server.js` – Backend และ API endpoint `/api/chat`
-- `public/index.html` – หน้าแชท
-- `public/style.css` – รูปแบบหน้าเว็บ
-- `public/script.js` – การส่งข้อความและแสดงคำตอบ
-- `render.yaml` – ตั้งค่าการ Deploy บน Render
-
-## Deploy ด้วย GitHub + Render
-
+## อัปเดต Render เดิม
 1. แตกไฟล์ ZIP
-2. สร้าง GitHub repository แล้วอัปโหลดไฟล์และโฟลเดอร์ทั้งหมด โดยให้ `package.json` และ `server.js` อยู่ระดับบนสุด
-3. เข้า https://render.com/ และสมัคร/เข้าสู่ระบบ
-4. เลือก **New +** → **Web Service**
-5. เชื่อมบัญชี GitHub แล้วเลือก repository นี้
-6. Render จะอ่าน `render.yaml` หรือกำหนดค่าเอง:
-   - Runtime: Node
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-7. ใน Environment เพิ่ม:
-   - `OPENAI_API_KEY` = API key จาก OpenAI Platform
-   - `OPENAI_MODEL` = `gpt-4.1-mini` (หรือโมเดลที่บัญชีคุณเปิดใช้ได้)
-8. กด Deploy แล้วเปิด URL ที่ Render ให้
+2. อัปโหลดไฟล์และโฟลเดอร์ทั้งหมดไปยัง GitHub repository เดิม โดยให้ `index.html`, `package.json`, `render.yaml` อยู่ระดับบนสุด
+3. ตรวจว่า `backend/server.js`, `css/style.css`, `js/script.js` อยู่ในโฟลเดอร์ที่ถูกต้อง
+4. ใน Render → Environment ตั้ง `GEMINI_API_KEY` เป็น API key จาก Google AI Studio
+5. ตั้ง `GEMINI_MODEL` เป็น `gemini-2.5-flash`
+6. Render จะ Deploy เมื่อมี commit ใหม่ หรือเลือก Manual Deploy → Deploy latest commit
 
-## ทดสอบในเครื่อง (ไม่จำเป็นถ้าจะ Deploy ตรง)
-
-ต้องติดตั้ง Node.js 20 ขึ้นไป จากนั้นเปิด Terminal ในโฟลเดอร์โปรเจกต์:
-
-```bash
-npm install
-```
-
-สร้างไฟล์ `.env` จาก `.env.example` แล้วใส่ API key ของตัวเอง จากนั้น:
-
-```bash
-npm start
-```
-
-เปิด http://localhost:3000
+## คำสั่ง Render
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Health Check Path: `/api/health`
 
 ## ความปลอดภัย
-
-- ห้ามใส่ API key ใน `public/`, `script.js`, HTML หรือ GitHub
-- ห้ามส่ง API key ให้ผู้อื่นหรือโพสต์ในแชท
-- ตั้งค่า API key ใน Render Dashboard → Environment เท่านั้น
-- OpenAI API คิดค่าบริการแยกจากแพ็กเกจ ChatGPT และต้องมีสิทธิ์ใช้งาน API
-
-## หมายเหตุ
-
-บริการ Render Free อาจพักการทำงานเมื่อไม่มีการใช้งาน และคำขอแรกหลังพักอาจใช้เวลาตื่นระบบ
+ห้ามใส่ Gemini API key ใน HTML, CSS, JavaScript หรือ GitHub ให้เก็บใน Environment Variables ของ Render เท่านั้น
