@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="MotoTalk MECH-X ผู้ช่วย AI สำหรับคนรักรถจักรยานยนต์">
+  <title>MotoTalk | MECH-X AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <div class="brand-logo"><img src="/assets/mech-x-mascot.webp" alt="MECH-X"></div>
+        <div><strong>MotoTalk</strong><small>MECH-X INTELLIGENCE</small></div>
+      </a>
+      <button class="new-chat" id="newChat">＋ <span>แชทใหม่</span></button>
+      <div class="section-caption">ผู้ช่วยของคุณ</div>
+      <div class="assistant-card">
+        <img class="assistant-mascot" src="/assets/mech-x-mascot.webp" alt="MECH-X">
+        <div class="online-dot"></div>
+        <div><b>MECH-X AI</b><small>ผู้ช่วยอัจฉริยะ MotoTalk</small></div>
+        <span class="live-pill">ONLINE</span>
+      </div>
+      <div class="sidebar-note">
+        <div class="note-icon">⚙</div>
+        <div><b>คิด วิเคราะห์ เข้าใจทุกเรื่องรถ</b><small>ผู้ช่วยสำหรับคนรักรถจักรยานยนต์</small></div>
+      </div>
+      <div class="side-footer"><span class="mini-x">X</span><span>MotoTalk • MECH-X Intelligence</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู">☰</button>
+        <div class="page-title">ห้องสนทนา <span>/ MECH-X</span></div>
+        <div class="connection"><i></i> MECH-X AI <span class="status-label">ONLINE</span></div>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="hero-brand"><img src="/assets/mech-x-logo.webp" alt="MECH-X MotoTalk AI Assistant"></div>
+          <div class="robot mascot-hero"><img src="/assets/mech-x-mascot.webp" alt="มาสคอต MECH-X"></div>
+          <div class="overline">MOTOTALK • NEXT-GEN AI ASSISTANT</div>
+          <h1>มีเรื่องรถให้ช่วยไหมครับ?</h1>
+          <p>ผม <strong>MECH-X</strong> พร้อมช่วยวิเคราะห์และพูดคุย<br>ทุกเรื่องเกี่ยวกับรถจักรยานยนต์ของคุณ</p>
+          <div class="prompt-grid">
+            <button class="prompt" data-prompt="รถมอเตอร์ไซค์สตาร์ตไม่ติด ควรตรวจสอบอะไรบ้าง?"><span>⚡</span><div><b>รถสตาร์ตไม่ติด</b><small>วิเคราะห์สาเหตุเบื้องต้น</small></div><em>↗</em></button>
+            <button class="prompt" data-prompt="แนะนำตารางบำรุงรักษารถจักรยานยนต์ให้หน่อย"><span>🔧</span><div><b>การบำรุงรักษา</b><small>ดูแลรถให้พร้อมใช้งาน</small></div><em>↗</em></button>
+            <button class="prompt" data-prompt="เลือกยางมอเตอร์ไซค์อย่างไรให้เหมาะกับการใช้งาน?"><span>🏁</span><div><b>เลือกยางรถ</b><small>เลือกยางให้เหมาะกับการขับขี่</small></div><em>↗</em></button>
+            <button class="prompt" data-prompt="อยากแต่งรถให้สวยขึ้นโดยยังปลอดภัย ควรเริ่มจากอะไร?"><span>🛠️</span><div><b>แต่งรถอย่างปลอดภัย</b><small>ไอเดียปรับแต่งรถ</small></div><em>↗</em></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="ส่งข้อความถึง MECH-X..." aria-label="ข้อความของคุณ"></textarea>
+          <button id="sendButton" type="submit" aria-label="ส่งข้อความ"><span>➤</span></button>
+        </form>
+        <div class="footer-hint"><span>ENTER เพื่อส่ง</span><span>SHIFT + ENTER เพื่อขึ้นบรรทัดใหม่</span></div>
+        <p class="disclaimer">คำตอบจาก AI อาจคลาดเคลื่อน โปรดตรวจสอบข้อมูลด้านความปลอดภัยกับช่างผู้เชี่ยวชาญ</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/js/script.js"></script>
+</body>
+</html>
