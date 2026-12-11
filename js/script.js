@@ -12,7 +12,15 @@ function appendMessage(role, text, extraClass = "") {
   row.className = `message ${role}`;
   const avatar = document.createElement("div");
   avatar.className = "avatar";
-  avatar.textContent = role === "user" ? "YOU" : "X";
+  if (role === "user") {
+    avatar.textContent = "YOU";
+  } else {
+    avatar.classList.add("bot-avatar");
+    const mascot = document.createElement("img");
+    mascot.src = "/assets/mech-x-mascot.webp";
+    mascot.alt = "MECH-X";
+    avatar.appendChild(mascot);
+  }
   const bubble = document.createElement("div");
   bubble.className = `bubble ${extraClass}`;
   bubble.textContent = text;
